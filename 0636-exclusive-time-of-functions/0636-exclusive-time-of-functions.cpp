@@ -2,11 +2,9 @@ class Solution {
 public:
     vector<int> exclusiveTime(int n, vector<string>& logs) {
         vector<int> result(n, 0);
-        stack<int> st;  // stack of function IDs
+        stack<int> st;
         int prevTime = 0;
-        
         for (const string& log : logs) {
-            // Parse "id:type:timestamp"
             int pos1 = log.find(':');
             int pos2 = log.find(':', pos1 + 1);
             
@@ -20,13 +18,12 @@ public:
                 }
                 st.push(id);
                 prevTime = timestamp;
-            } else {  // "end"
+            } else { 
                 result[st.top()] += timestamp - prevTime + 1;
                 st.pop();
                 prevTime = timestamp + 1;
             }
         }
-        
         return result;
     }
 };
