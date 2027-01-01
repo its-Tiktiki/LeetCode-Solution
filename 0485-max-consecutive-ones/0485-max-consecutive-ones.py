@@ -1,10 +1,5 @@
 class Solution(object):
     def findMaxConsecutiveOnes(self, nums):
-        """
-        :type nums: List[int]
-        :rtype: int
-        """
-
         ans = 0
         a = 0
 
@@ -19,5 +14,4 @@ class Solution(object):
         ans = max(a, ans)
 
         return ans
-
         
